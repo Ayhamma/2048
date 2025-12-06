@@ -93,10 +93,28 @@
   .tile[data-v="2048"]{ background:#edc22e; color:#f9f6f2; font-size:clamp(14px,4.2vw,26px) }
   .tile[data-v="4096"]{ background:#3c3a32; color:#f9f6f2 }
 
-  /* Мобильные кнопки */
+  /* Мобильные кнопки — скрыты на десктопе */
+.mobile-controls{
+  margin-top:12px;
+  display:none;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+.mobile-controls .spacer{ visibility:hidden }
+.mobile-controls button{ padding:14px 0; }
+
+/* Показываем только на сенсорных устройствах */
+@media (hover: none) and (pointer: coarse){
   .mobile-controls{
-    margin-top:12px; display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
+    display:grid;
   }
+}
+
+/* JS скрывает при оверлеях */
+.mobile-controls.hidden{
+  display:none !important;
+}
+
   .mobile-controls.hidden{ display:none; }
   .mobile-controls .spacer{ visibility:hidden }
   .mobile-controls button{ padding:14px 0; }
